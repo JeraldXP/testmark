@@ -1,0 +1,126 @@
+:root {
+  --bg: #f8fafc;
+  --fg: #1e293b;
+  --fg-strong: #0f172a;
+  --border: #e2e8f0;
+  --border-strong: #94a3b8;
+  --panel: #fff;
+  --accent: #1d4ed8;
+  --accent-fg: #fff;
+  --focus: #2563eb;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --fg: #e2e8f0;
+  --fg-strong: #f1f5f9;
+  --border: #334155;
+  --border-strong: #52647c;
+  --panel: #1b2a40;
+  --accent: #2563eb;
+  --accent-fg: #fff;
+  --focus: #93c5fd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px system-ui,
+    sans-serif;
+  overflow-y: auto;
+}
+main {
+  padding: 24px;
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  color: var(--fg-strong);
+}
+.section-title {
+  margin: 16px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--fg-strong);
+}
+fieldset {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+label {
+  font-weight: 600;
+}
+select {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+textarea {
+  resize: vertical;
+}
+label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+label.checkbox input {
+  width: auto;
+  margin: 0;
+}
+label.checkbox.is-disabled {
+  opacity: 0.55;
+}
+.hint {
+  margin: -2px 0 6px;
+  font-size: 12px;
+  color: var(--fg-strong);
+  opacity: 0.75;
+}
+button {
+  justify-self: start;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+#settings-status {
+  min-height: 1.4em;
+}

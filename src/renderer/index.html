@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src markdown-image: data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"
+    />
+    <title>Редактор Markdown</title>
+    <link
+      rel="stylesheet"
+      href="../../node_modules/codemirror/lib/codemirror.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="../../build/src/renderer/theme-init.js"></script>
+    <script
+      defer
+      src="../../node_modules/codemirror/lib/codemirror.js"
+    ></script>
+    <script defer src="../../node_modules/codemirror/mode/xml/xml.js"></script>
+    <script
+      defer
+      src="../../node_modules/codemirror/mode/markdown/markdown.js"
+    ></script>
+    <script
+      defer
+      src="../../node_modules/codemirror/addon/mode/overlay.js"
+    ></script>
+    <script defer src="../../node_modules/codemirror/mode/gfm/gfm.js"></script>
+    <script
+      defer
+      src="../../node_modules/markdown-it/dist/browser/markdown-it.umd.min.js"
+    ></script>
+    <script
+      defer
+      src="../../node_modules/dompurify/dist/purify.min.js"
+    ></script>
+    <script defer src="../../build/src/renderer/renderer.js"></script>
+  </head>
+  <body>
+    <header class="toolbar" aria-label="Действия с документом">
+      <button id="new-button" type="button" title="Новый документ (Ctrl+N)">
+        Новый
+      </button>
+      <button id="open-button" type="button" title="Открыть Markdown (Ctrl+O)">
+        Открыть
+      </button>
+      <button
+        id="save-button"
+        type="button"
+        title="Сохранить Markdown (Ctrl+S)"
+      >
+        Сохранить
+      </button>
+      <span class="toolbar-divider" aria-hidden="true"></span>
+      <button id="docx-button" class="primary" type="button">
+        Сохранить в DOCX
+      </button>
+      <button id="clipboard-button" type="button">Конвертировать буфер</button>
+      <button id="settings-button" type="button">Настройки</button>
+      <button
+        id="format-toggle"
+        class="format-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-pressed="false"
+        aria-controls="format-toolbar"
+        title="Панель форматирования"
+      >
+        Формат
+      </button>
+      <label class="theme-switch" for="theme-toggle">
+        <span>Тёмная тема</span>
+        <input id="theme-toggle" type="checkbox" role="switch" />
+      </label>
+    </header>
+    <div
+      id="format-toolbar"
+      class="format-toolbar"
+      aria-label="Форматирование текста"
+      hidden
+    >
+      <button id="bold-button" type="button" title="Жирный (Ctrl+B)">
+        Жирный
+      </button>
+      <button id="italic-button" type="button" title="Курсив (Ctrl+I)">
+        Курсив
+      </button>
+      <button id="quote-button" type="button" title="Цитата (Ctrl+Shift+Q)">
+        Цитата
+      </button>
+      <select id="heading-select" title="Заголовок (Ctrl+Shift+H)">
+        <option value="0">Текст</option>
+        <option value="1">Заголовок 1</option>
+        <option value="2">Заголовок 2</option>
+        <option value="3">Заголовок 3</option>
+        <option value="4">Заголовок 4</option>
+        <option value="5">Заголовок 5</option>
+        <option value="6">Заголовок 6</option>
+      </select>
+    </div>
+    <div id="content" class="content">
+      <aside
+        id="chat-panel"
+        class="chat-panel"
+        aria-label="Чат с моделью"
+        hidden
+      >
+        <div class="chat-header">
+          <span>Чат с моделью</span>
+          <button id="chat-close" class="chat-close" type="button">
+            Закрыть
+          </button>
+        </div>
+        <div
+          id="chat-messages"
+          class="chat-messages"
+          role="log"
+          aria-live="polite"
+        ></div>
+        <form id="chat-form" class="chat-form">
+          <label for="chat-input" class="chat-label">Сообщение модели</label>
+          <textarea
+            id="chat-input"
+            rows="3"
+            placeholder="Опишите, какой текст нужно составить…"
+          ></textarea>
+          <div class="chat-actions">
+            <button id="chat-send" type="submit">Отправить</button>
+            <button id="chat-stop" type="button" disabled>Остановить</button>
+            <button id="chat-insert" type="button" disabled>
+              Вставить в редактор
+            </button>
+            <button id="chat-clear" type="button">Очистить</button>
+          </div>
+          <p
+            id="chat-status"
+            class="chat-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </aside>
+      <main id="workspace" class="workspace">
+        <section
+          id="editor-pane"
+          class="pane editor-pane"
+          aria-label="Редактор Markdown"
+        >
+          <div class="pane-heading">MARKDOWN <span>Редактор</span></div>
+          <div class="editor-container">
+            <textarea id="editor" aria-label="Текст Markdown"></textarea>
+          </div>
+        </section>
+        <div
+          id="splitter"
+          class="splitter"
+          role="separator"
+          tabindex="0"
+          aria-label="Размер редактора и предпросмотра"
+          aria-orientation="horizontal"
+          aria-controls="editor-pane"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+          title="Перетащите для изменения размеров. Двойной щелчок — поровну."
+        >
+          <span></span>
+        </div>
+        <section
+          id="preview-pane"
+          class="pane preview-pane"
+          aria-label="Предпросмотр Markdown"
+        >
+          <div class="pane-heading">
+            ПРЕДПРОСМОТР <span>Отображение документа</span>
+          </div>
+          <article
+            id="preview"
+            class="preview"
+            aria-label="Содержимое предпросмотра"
+          ></article>
+        </section>
+      </main>
+    </div>
+    <footer class="statusbar">
+      <button
+        id="chat-toggle"
+        class="chat-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-pressed="false"
+        aria-controls="chat-panel"
+        title="Чат с моделью (ИИ)"
+      >
+        Чат
+      </button>
+      <span id="status" role="status" aria-live="polite">Без названия</span>
+      <span id="document-stats">Строк: 1 · Символов: 0</span>
+    </footer>
+  </body>
+</html>

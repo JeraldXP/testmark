@@ -1,0 +1,93 @@
+{
+  "name": "russian-markdown-editor",
+  "version": "1.0.0",
+  "description": "Редактор Markdown с локальным преобразованием в DOCX",
+  "homepage": "https://www.electronjs.org/",
+  "main": "build/electron/main.js",
+  "author": "Markdown Editor Contributors",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prestart": "npm run build",
+    "start": "electron .",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.js",
+    "pretest:electron": "npm run build",
+    "test:electron": "electron --ozone-platform=headless test/electron-smoke.js",
+    "format": "prettier --write package.json tsconfig.json electron src test README.md",
+    "format:check": "prettier --check package.json tsconfig.json electron src test README.md",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "predist": "npm run build",
+    "dist": "electron-builder --linux AppImage deb --publish never",
+    "predist:appimage": "npm run build",
+    "dist:appimage": "electron-builder --linux AppImage --publish never",
+    "predist:deb": "npm run build",
+    "dist:deb": "electron-builder --linux deb --publish never"
+  },
+  "dependencies": {
+    "codemirror": "5.65.21",
+    "docx": "9.15.0",
+    "dompurify": "3.4.17",
+    "image-size": "2.0.4",
+    "markdown-it": "15.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/codemirror": "5.60.18",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.6",
+    "electron": "45.1.0",
+    "electron-builder": "^24.13.3",
+    "eslint": "^10.16.0",
+    "jszip": "3.10.2",
+    "prettier": "3.9.10",
+    "typescript": "7.0.2"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
+  "build": {
+    "appId": "org.markdowneditor.desktop",
+    "productName": "Редактор Markdown",
+    "artifactName": "markdown-editor-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "icon": "assets/icon.png",
+    "files": [
+      "build/**/*",
+      "!build/**/*.map",
+      "src/renderer/index.html",
+      "src/renderer/styles.css",
+      "src/renderer/settings.html",
+      "src/renderer/settings.css",
+      "package.json",
+      "LICENSE"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "executableName": "markdown-editor",
+      "desktop": {
+        "entry": {
+          "Categories": "Utility;Office;TextEditor;",
+          "Keywords": "Markdown;DOCX;Editor;"
+        }
+      },
+      "maintainer": "Markdown Editor Contributors",
+      "synopsis": "Редактор Markdown и конвертер DOCX"
+    },
+    "publish": null
+  }
+}

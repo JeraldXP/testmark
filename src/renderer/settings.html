@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"
+    />
+    <title>Настройки</title>
+    <link rel="stylesheet" href="./settings.css" />
+    <script src="../../build/src/renderer/theme-init.js"></script>
+    <script defer src="../../build/src/renderer/settings.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Настройки</h1>
+      <form id="settings-form">
+        <fieldset id="settings-fields" disabled>
+          <label for="theme">Тема оформления</label>
+          <select id="theme">
+            <option value="light">Светлая</option>
+            <option value="dark">Тёмная</option>
+          </select>
+          <label for="layout">Расположение редактора и предпросмотра</label>
+          <select id="layout">
+            <option value="top-bottom">Сверху вниз</option>
+            <option value="left-right">Слева направо</option>
+          </select>
+          <label for="orientation">Ориентация страницы DOCX</label>
+          <select id="orientation">
+            <option value="portrait">Книжная</option>
+            <option value="landscape">Альбомная</option>
+          </select>
+          <label for="language">Язык документа DOCX</label>
+          <select id="language">
+            <option value="ru-RU">Русский</option>
+            <option value="en-US">Английский (США)</option>
+          </select>
+          <h2 class="section-title">ИИ (LLM)</h2>
+          <label for="llm-base-url">Адрес API (OpenAI-совместимый)</label>
+          <input
+            id="llm-base-url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://api.openai.com/v1"
+          />
+          <label for="llm-api-key">API-ключ</label>
+          <input
+            id="llm-api-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p id="llm-api-key-status" class="hint"></p>
+          <label class="checkbox" for="llm-api-key-clear">
+            <input id="llm-api-key-clear" type="checkbox" />
+            <span>Удалить сохранённый ключ</span>
+          </label>
+          <label for="llm-model">Модель</label>
+          <input
+            id="llm-model"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="gpt-4o-mini"
+          />
+          <label for="llm-system-prompt"
+            >Системная инструкция (необязательно)</label
+          >
+          <textarea
+            id="llm-system-prompt"
+            rows="3"
+            spellcheck="false"
+            placeholder="Например: пиши кратко и по-русски."
+          ></textarea>
+          <label for="llm-temperature">Температура (от 0 до 2)</label>
+          <input
+            id="llm-temperature"
+            type="number"
+            min="0"
+            max="2"
+            step="0.1"
+            autocomplete="off"
+          />
+          <button type="submit">Сохранить</button>
+        </fieldset>
+      </form>
+      <p id="settings-status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
